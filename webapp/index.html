@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Маркетплейс</title>
+    <title>Store.ua</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         .page { display: none; }
         .page.active { display: block; }
-        /* Приховуємо скролбар */
         ::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -17,7 +16,7 @@
 <body class="bg-[#0f0f0f] text-slate-100 font-sans pb-24">
 
     <header class="sticky top-0 z-50 bg-[#0f0f0f]/90 backdrop-blur-md px-4 py-3 flex justify-between items-center">
-        <h1 class="text-xl font-bold">Маркетплейс</h1>
+        <h1 class="text-xl font-bold">Store.ua</h1>
         <button class="text-slate-400">👤</button>
     </header>
 
@@ -33,6 +32,8 @@
             <button class="bg-[#1a1a1a] px-5 py-2 rounded-full text-sm whitespace-nowrap border border-slate-800">📱 Електроніка</button>
             <button class="bg-[#1a1a1a] px-5 py-2 rounded-full text-sm whitespace-nowrap border border-slate-800">👕 Одяг</button>
             <button class="bg-[#1a1a1a] px-5 py-2 rounded-full text-sm whitespace-nowrap border border-slate-800">👟 Взуття</button>
+            <button class="bg-[#1a1a1a] px-5 py-2 rounded-full text-sm whitespace-nowrap border border-slate-800">🚗 Авто</button>
+            <button class="bg-[#1a1a1a] px-5 py-2 rounded-full text-sm whitespace-nowrap border border-slate-800">🏠 Нерухомість</button>
         </div>
 
         <div class="bg-gradient-to-r from-slate-900 to-[#1a1a1a] p-4 rounded-2xl mb-6 border border-slate-800 flex justify-between items-center">
@@ -49,18 +50,18 @@
         </div>
         
         <div class="grid grid-cols-2 gap-4">
-            <!-- Товар -->
+            <!-- Товар 1 -->
             <div class="bg-[#1a1a1a] p-2 rounded-xl border border-slate-800">
                 <div class="h-32 bg-slate-800 rounded-lg mb-2 relative">
-                    <button class="absolute top-2 right-2 bg-black/50 p-1 rounded-full">🤍</button>
+                    <button class="absolute top-2 right-2 bg-black/50 p-1 rounded-full text-xs">🤍</button>
                 </div>
                 <div class="h-4 w-24 bg-slate-800 rounded mb-2"></div>
                 <div class="h-4 w-16 bg-slate-800 rounded"></div>
             </div>
-            <!-- Товар -->
+            <!-- Товар 2 -->
             <div class="bg-[#1a1a1a] p-2 rounded-xl border border-slate-800">
                 <div class="h-32 bg-slate-800 rounded-lg mb-2 relative">
-                    <button class="absolute top-2 right-2 bg-black/50 p-1 rounded-full">🤍</button>
+                    <button class="absolute top-2 right-2 bg-black/50 p-1 rounded-full text-xs">🤍</button>
                 </div>
                 <div class="h-4 w-24 bg-slate-800 rounded mb-2"></div>
                 <div class="h-4 w-16 bg-slate-800 rounded"></div>
@@ -82,7 +83,6 @@
     </nav>
 
     <script>
-        // Ініціалізація Telegram
         const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
