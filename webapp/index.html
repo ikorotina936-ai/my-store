@@ -3,81 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SuperStore</title>
+    <title>Store.ua</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        .page { display: none; }
+        .page.active { display: block; }
         .product-card:hover { transform: translateY(-5px); }
+        /* Ховаємо скролбар, але залишаємо функціонал */
+        ::-webkit-scrollbar { display: none; }
     </style>
 </head>
-<body class="bg-blue-950 text-slate-100 font-sans">
+<body class="bg-slate-950 text-slate-100 font-sans pb-20">
 
-    <!-- Навігація -->
-    <nav class="bg-blue-900/50 backdrop-blur-md sticky top-0 z-50 border-b border-blue-800 px-4 py-3 flex justify-between items-center shadow-md">
-        <div class="font-black text-2xl tracking-tighter text-blue-400">Store<span class="text-white">.ua</span></div>
-        <button class="relative p-2 bg-blue-800 rounded-full hover:bg-blue-700 transition">
-            🛒 <span class="absolute top-0 right-0 bg-blue-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">0</span>
-        </button>
+    <!-- Header -->
+    <nav class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex justify-between items-center">
+        <div class="font-black text-xl tracking-tighter text-blue-400">Store<span class="text-white">.ua</span></div>
+        <button class="p-2 bg-slate-800 rounded-full">🛒</button>
     </nav>
 
-    <main class="max-w-xl mx-auto p-4">
-        <!-- Пошук та категорії -->
-        <div class="mb-6">
-            <input type="text" placeholder="Пошук товарів..." class="w-full p-3 rounded-xl bg-blue-900 border border-blue-800 mb-3 focus:ring-2 focus:ring-blue-500 outline-none text-white placeholder-blue-400">
-            <div class="flex gap-2 overflow-x-auto pb-2">
-                <button class="bg-blue-500 text-white px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap">Всі</button>
-                <button class="bg-blue-900 border border-blue-700 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap hover:bg-blue-800">Смартфони</button>
-                <button class="bg-blue-900 border border-blue-700 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap hover:bg-blue-800">Аксесуари</button>
-            </div>
-        </div>
-
-        <!-- Каталог -->
-        <div class="grid grid-cols-2 gap-4">
+    <main id="content" class="max-w-xl mx-auto p-4">
+        
+        <!-- 1. ГОЛОВНА -->
+        <section id="page-home" class="page active">
+            <input type="text" placeholder="Пошук товарів..." class="w-full p-3 rounded-xl bg-slate-900 border border-slate-800 mb-4 focus:ring-2 focus:ring-blue-500 outline-none text-white">
             
-            <!-- Товар 1 -->
-            <div class="product-card bg-blue-900 p-3 rounded-2xl shadow-lg border border-blue-800 transition duration-300">
-                <div class="h-32 bg-blue-800 rounded-xl mb-3 flex items-center justify-center text-2xl">📱</div>
-                <h3 class="font-bold text-sm text-white">iPhone 15 Pro</h3>
-                <p class="text-xs text-blue-300 mb-3">256GB, Blue</p>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-blue-400">$1000</span>
-                    <button class="bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-400">+</button>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="product-card bg-slate-900 p-3 rounded-2xl border border-slate-800">
+                    <div class="h-32 bg-slate-800 rounded-xl mb-3 flex items-center justify-center text-2xl">📱</div>
+                    <h3 class="font-bold text-sm">iPhone 15 Pro</h3>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="font-bold text-blue-400">$1000</span>
+                        <button class="bg-blue-600 px-3 py-1 rounded-lg text-xs">+</button>
+                    </div>
                 </div>
+                <!-- Додавай сюди ще товари -->
             </div>
+        </section>
 
-            <!-- Товар 2 -->
-            <div class="product-card bg-blue-900 p-3 rounded-2xl shadow-lg border border-blue-800 transition duration-300">
-                <div class="h-32 bg-blue-800 rounded-xl mb-3 flex items-center justify-center text-2xl">🎧</div>
-                <h3 class="font-bold text-sm text-white">AirPods Pro 2</h3>
-                <p class="text-xs text-blue-300 mb-3">Noise Cancelling</p>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-blue-400">$250</span>
-                    <button class="bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-400">+</button>
-                </div>
+        <!-- 2. КАТЕГОРІЇ -->
+        <section id="page-categories" class="page">
+            <h2 class="text-xl font-bold mb-4">Категорії</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center font-semibold">Смартфони</button>
+                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center font-semibold">Аксесуари</button>
+                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center font-semibold">Ноутбуки</button>
+                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center font-semibold">Годинники</button>
             </div>
+        </section>
 
-            <!-- Товар 3 -->
-            <div class="product-card bg-blue-900 p-3 rounded-2xl shadow-lg border border-blue-800 transition duration-300">
-                <div class="h-32 bg-blue-800 rounded-xl mb-3 flex items-center justify-center text-2xl">⌚</div>
-                <h3 class="font-bold text-sm text-white">Apple Watch S9</h3>
-                <p class="text-xs text-blue-300 mb-3">Midnight Aluminum</p>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-blue-400">$400</span>
-                    <button class="bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-400">+</button>
-                </div>
+        <!-- 3. КАБІНЕТ -->
+        <section id="page-profile" class="page">
+            <h2 class="text-xl font-bold mb-4">Мій профіль</h2>
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center">
+                <div class="w-20 h-20 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">👤</div>
+                <h3 class="text-lg font-bold">Користувач</h3>
+                <p class="text-slate-400 text-sm">ID: 12345678</p>
             </div>
+        </section>
 
-            <!-- Товар 4 -->
-            <div class="product-card bg-blue-900 p-3 rounded-2xl shadow-lg border border-blue-800 transition duration-300">
-                <div class="h-32 bg-blue-800 rounded-xl mb-3 flex items-center justify-center text-2xl">💻</div>
-                <h3 class="font-bold text-sm text-white">MacBook Air M3</h3>
-                <p class="text-xs text-blue-300 mb-3">13-inch, 8GB</p>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-blue-400">$1200</span>
-                    <button class="bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-400">+</button>
-                </div>
+        <!-- 4. ДОДАТИ ТОВАР (Адмін) -->
+        <section id="page-add" class="page">
+            <h2 class="text-xl font-bold mb-4">Додати товар</h2>
+            <div class="space-y-3">
+                <input type="text" placeholder="Назва товару" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <input type="number" placeholder="Ціна ($)" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <textarea placeholder="Опис" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-800"></textarea>
+                <button class="w-full bg-green-600 p-3 rounded-xl font-bold text-white">Зберегти товар</button>
             </div>
-
-        </div>
+        </section>
     </main>
+
+    <!-- Нижнє меню -->
+    <nav class="fixed bottom-0 w-full bg-slate-900 border-t border-slate-800 flex justify-around p-3 z-50">
+        <button onclick="showPage('page-home')" class="text-xs flex flex-col items-center gap-1">🏠 <span>Головна</span></button>
+        <button onclick="showPage('page-categories')" class="text-xs flex flex-col items-center gap-1">📦 <span>Категорії</span></button>
+        <button onclick="showPage('page-profile')" class="text-xs flex flex-col items-center gap-1">👤 <span>Кабінет</span></button>
+        <button onclick="showPage('page-add')" class="text-xs flex flex-col items-center gap-1 text-green-400">➕ <span>Додати</span></button>
+    </nav>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
 </body>
 </html>
