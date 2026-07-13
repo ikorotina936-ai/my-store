@@ -3,93 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Store.ua</title>
+    <title>Маркетплейс</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         .page { display: none; }
         .page.active { display: block; }
+        /* Приховуємо скролбар */
         ::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans pb-20">
+<body class="bg-[#0f0f0f] text-slate-100 font-sans pb-24">
 
-    <!-- Header -->
-    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex justify-between items-center">
-        <div class="font-black text-xl tracking-tighter text-blue-400">Store<span class="text-white">.ua</span></div>
-        <button class="p-2 bg-slate-800 rounded-full">🛒</button>
-    </nav>
+    <header class="sticky top-0 z-50 bg-[#0f0f0f]/90 backdrop-blur-md px-4 py-3 flex justify-between items-center">
+        <h1 class="text-xl font-bold">Маркетплейс</h1>
+        <button class="text-slate-400">👤</button>
+    </header>
 
     <main id="content" class="max-w-xl mx-auto p-4">
         
-        <!-- 1. ГОЛОВНА -->
-        <section id="page-home" class="page active">
-            <input type="text" placeholder="Пошук товарів..." class="w-full p-3 rounded-xl bg-slate-900 border border-slate-800 mb-6 focus:ring-2 focus:ring-blue-500 outline-none text-white">
-            
-            <div class="grid grid-cols-2 gap-4">
-                <div class="bg-slate-900 p-3 rounded-2xl border border-slate-800">
-                    <div class="h-32 bg-slate-800 rounded-xl mb-3 flex items-center justify-center text-2xl">📱</div>
-                    <h3 class="font-bold text-sm">iPhone 15 Pro</h3>
-                    <div class="flex justify-between items-center mt-2">
-                        <span class="font-bold text-blue-400">$1000</span>
-                        <button class="bg-blue-600 px-3 py-1 rounded-lg text-xs font-bold">+</button>
-                    </div>
+        <div class="mb-5 flex items-center gap-3 p-3 bg-[#1a1a1a] rounded-xl border border-slate-800">
+            <span class="text-slate-500">🔍</span>
+            <input type="text" placeholder="Що ви шукаєте?" class="bg-transparent w-full outline-none text-sm placeholder-slate-500">
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto mb-6 no-scrollbar">
+            <button class="bg-gradient-to-r from-blue-500 to-purple-600 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap">🔥 Всі</button>
+            <button class="bg-[#1a1a1a] px-5 py-2 rounded-full text-sm whitespace-nowrap border border-slate-800">📱 Електроніка</button>
+            <button class="bg-[#1a1a1a] px-5 py-2 rounded-full text-sm whitespace-nowrap border border-slate-800">👕 Одяг</button>
+            <button class="bg-[#1a1a1a] px-5 py-2 rounded-full text-sm whitespace-nowrap border border-slate-800">👟 Взуття</button>
+        </div>
+
+        <div class="bg-gradient-to-r from-slate-900 to-[#1a1a1a] p-4 rounded-2xl mb-6 border border-slate-800 flex justify-between items-center">
+            <div>
+                <h3 class="font-bold text-sm">Бусти оголошень</h3>
+                <p class="text-xs text-slate-400">Продавай у 5 разів швидше!</p>
+            </div>
+            <button class="bg-cyan-500 text-white text-xs font-bold px-4 py-2 rounded-lg">🚀 Спробувати</button>
+        </div>
+
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="font-bold">4 товари</h2>
+            <span class="text-xs text-slate-500">Останні додані</span>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+            <!-- Товар -->
+            <div class="bg-[#1a1a1a] p-2 rounded-xl border border-slate-800">
+                <div class="h-32 bg-slate-800 rounded-lg mb-2 relative">
+                    <button class="absolute top-2 right-2 bg-black/50 p-1 rounded-full">🤍</button>
                 </div>
+                <div class="h-4 w-24 bg-slate-800 rounded mb-2"></div>
+                <div class="h-4 w-16 bg-slate-800 rounded"></div>
             </div>
-        </section>
-
-        <!-- 2. КАТЕГОРІЇ -->
-        <section id="page-categories" class="page">
-            <h2 class="text-xl font-bold mb-4">Категорії</h2>
-            <div class="grid grid-cols-2 gap-3">
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Електротехніка</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Інструменти</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Авто</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Поб. техніка</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Запчастини</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Аксесуари</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Будинки</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Одяг</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Взуття</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Поб. матеріали</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Оголошення</button>
-                <button class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-center text-sm font-semibold">Інше</button>
+            <!-- Товар -->
+            <div class="bg-[#1a1a1a] p-2 rounded-xl border border-slate-800">
+                <div class="h-32 bg-slate-800 rounded-lg mb-2 relative">
+                    <button class="absolute top-2 right-2 bg-black/50 p-1 rounded-full">🤍</button>
+                </div>
+                <div class="h-4 w-24 bg-slate-800 rounded mb-2"></div>
+                <div class="h-4 w-16 bg-slate-800 rounded"></div>
             </div>
-        </section>
-
-        <!-- 3. КАБІНЕТ -->
-        <section id="page-profile" class="page">
-            <h2 class="text-xl font-bold mb-4">Мій профіль</h2>
-            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center">
-                <div class="w-20 h-20 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">👤</div>
-                <h3 class="text-lg font-bold">Користувач</h3>
-            </div>
-        </section>
-
-        <!-- 4. ДОДАТИ ТОВАР -->
-        <section id="page-add" class="page">
-            <h2 class="text-xl font-bold mb-4 text-center">Додати товар</h2>
-            <div class="space-y-4">
-                <input type="text" placeholder="Назва товару" class="w-full p-4 rounded-xl bg-slate-900 border border-slate-800 text-white">
-                <input type="number" placeholder="Ціна ($)" class="w-full p-4 rounded-xl bg-slate-900 border border-slate-800 text-white">
-                <textarea placeholder="Опис" class="w-full p-4 rounded-xl bg-slate-900 border border-slate-800 text-white h-24"></textarea>
-                <button class="w-full bg-blue-600 p-4 rounded-xl font-bold text-white shadow-lg">Опублікувати</button>
-            </div>
-        </section>
+        </div>
     </main>
 
-    <!-- Нижнє меню -->
-    <nav class="fixed bottom-0 w-full bg-slate-900 border-t border-slate-800 flex justify-around items-center p-3 z-50">
-        <button onclick="showPage('page-home')" class="text-xl p-2 rounded-lg">🏠</button>
-        <button onclick="showPage('page-categories')" class="text-xl p-2 rounded-lg">📦</button>
-        <button onclick="showPage('page-add')" class="text-xl p-2 rounded-lg">➕</button>
-        <button onclick="showPage('page-profile')" class="text-xl p-2 rounded-lg">👤</button>
+    <nav class="fixed bottom-0 w-full bg-[#121212] border-t border-slate-800 flex justify-around items-center pt-2 pb-6 px-2 z-50">
+        <button class="flex flex-col items-center text-xs text-cyan-400">🏠<span class="mt-1">Головна</span></button>
+        <button class="flex flex-col items-center text-xs text-slate-500">🤍<span class="mt-1">Обране</span></button>
+        
+        <!-- Center Button -->
+        <button class="bg-gradient-to-tr from-blue-500 to-cyan-400 w-14 h-14 rounded-full flex items-center justify-center text-white text-3xl shadow-lg shadow-cyan-500/20 -mt-8 border-4 border-[#0f0f0f]">
+            +
+        </button>
+        
+        <button class="flex flex-col items-center text-xs text-slate-500">💬<span class="mt-1">Чати</span></button>
+        <button class="flex flex-col items-center text-xs text-slate-500">➡️<span class="mt-1">Вийти</span></button>
     </nav>
 
     <script>
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-        }
+        // Ініціалізація Telegram
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
     </script>
 </body>
 </html>
